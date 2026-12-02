@@ -18,7 +18,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         {/* ---------- Public ---------- */}
-        
+
         <Route path="/" element={<Home />} />
         <Route path="/drivers" element={<Drivers />} />
         <Route path="/login" element={<Login />} />

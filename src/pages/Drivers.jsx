@@ -40,9 +40,9 @@ export default function Drivers() {
     }
     try {
       await navigator.clipboard.writeText(upiId);
-      toast.success("✅ UPI copied");
+      toast.success("UPI copied");
     } catch (err) {
-      toast.error("❌ Copy failed (browser blocked)");
+      toast.error("Copy failed (browser blocked)");
     }
   };
 
@@ -72,87 +72,101 @@ export default function Drivers() {
   }, [filteredDrivers, page]);
 
   return (
-    <div className="min-h-screen bg-indigo-50">
-      <main className="min-h-screen bg-blue-600 pt-20 px-3 sm:px-4 pb-10">
+    <div className="min-h-screen bg-[#F3F4F7] text-[#243043]">
+      <main className="min-h-screen pt-8 px-3 sm:px-6 pb-14">
         <div className="mx-auto w-full max-w-5xl">
-          {/* HERO CARD */}
-          <div className="rounded-3xl border-2 border-black bg-white p-4 sm:p-6 shadow-xl">
-            {/* Top row */}
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="text-sm font-black text-black">Approved Drivers</div>
+          {/* LETTERHEAD */}
+          <div className="rounded-sm border border-[#16294A]/15 bg-white px-6 py-8 sm:px-10 sm:py-10">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <div className="font-serif text-2xl font-semibold tracking-tight text-[#16294A] sm:text-3xl">
+                  Drivers Directory
+                </div>
+                <p className="mt-1 text-sm text-[#5B6472]">
+                  Every union-verified driver, open for passengers to browse.
+                </p>
+              </div>
 
               <div className="flex flex-wrap items-center gap-2">
                 <Link
                   to="/"
-                  className="rounded-2xl border-2 border-black bg-white px-4 py-2 text-sm font-black text-black shadow-md transition-transform hover:-translate-y-0.5"
-                  title="Back to Home"
+                  className="rounded-md border border-[#16294A]/20 bg-white px-4 py-2 text-sm font-semibold text-[#16294A] transition-colors hover:bg-[#16294A]/5"
                 >
-                  ⬅ Back
+                  ← Back
                 </Link>
 
-                <div className="flex items-center gap-2 rounded-full border-2 border-black bg-white px-3 py-2 text-xs font-black text-black">
-                  <span className="relative flex h-2.5 w-2.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75" />
-                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-500" />
+                <div className="flex items-center gap-1.5 rounded-full border border-[#2F7A53]/30 bg-[#2F7A53]/10 px-3 py-2 text-xs font-semibold text-[#2F7A53]">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2F7A53] opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#2F7A53]" />
                   </span>
-                  Public View
+                  Public view
                 </div>
               </div>
             </div>
 
-            {/* Marquee */}
-            <div className="mt-4 overflow-hidden rounded-2xl border-2 border-[#6ff2ee] bg-[#6ff2ee] px-3 py-3">
-              <div className="flex min-w-max items-center gap-16 sm:gap-24 whitespace-nowrap animate-marquee">
-                <span className="text-3xl sm:text-4xl md:text-5xl font-black tracking-widest text-[#3d340c]">
-                  VIJAYARAI AUTO UNION
-                </span>
-                <span className="text-3xl sm:text-4xl md:text-5xl font-black tracking-widest text-[#3d340c]">
-                  VIJAYARAI AUTO UNION
-                </span>
-                <span className="text-3xl sm:text-4xl md:text-5xl font-black tracking-widest text-[#3d340c]">
-                  VIJAYARAI AUTO UNION
-                </span>
-              </div>
+            <div className="mx-auto mt-6 h-px w-full bg-[#16294A]/10" />
+
+            {/* meta row */}
+            <div className="mt-5 flex flex-wrap items-center gap-4 text-xs font-medium text-[#5B6472] sm:text-sm">
+              <span>Only approved drivers appear here</span>
+              <span className="h-3 w-px bg-[#16294A]/15" />
+              <span>Tap a mobile number to call</span>
+              <span className="h-3 w-px bg-[#16294A]/15" />
+              <span>Every listing is verified by an admin</span>
             </div>
 
-            <div className="mt-4 h-1 w-full rounded-full bg-black" />
-
-            {/* chips */}
-            <div className="mt-4 flex flex-wrap gap-2">
-              <span className="rounded-full border-2 border-black bg-[#6ff2ee] px-3 py-2 text-xs font-black text-[#3d340c]">
-                Only Approved Drivers
-              </span>
-              <span className="rounded-full border-2 border-black bg-[#6ff2ee] px-3 py-2 text-xs font-black text-[#3d340c]">
-                Tap Mobile to Call
-              </span>
-              <span className="rounded-full border-2 border-black bg-[#6ff2ee] px-3 py-2 text-xs font-black text-[#3d340c]">
-                Verified by Admin
-              </span>
-            </div>
-
-            {/* SEARCH BAR */}
-            <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <label className="text-xs font-black text-black">
-                Search by Driver Name
+            {/* SEARCH */}
+            <div className="mt-6">
+              <label className="mb-2 block text-sm font-semibold text-[#16294A]">
+                Search by name
               </label>
+              <div className="relative w-full sm:max-w-md">
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5B6472]"
+                >
+                  <circle cx="8.5" cy="8.5" r="6" stroke="currentColor" strokeWidth="1.6" />
+                  <path d="M13 13L17.5 17.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                </svg>
 
-              <input
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Type driver name..."
-                className="w-full sm:w-[320px] rounded-2xl border-2 border-black bg-white px-4 py-3 text-sm font-bold text-black outline-none focus:ring-4 focus:ring-black/10"
-              />
+                <input
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Type a driver's name…"
+                  className="w-full rounded-full border border-[#16294A]/20 bg-white py-3 pl-11 pr-10 text-sm text-[#243043] shadow-sm outline-none transition-all focus:border-[#C7A24A] focus:shadow-[0_0_0_4px_rgba(199,162,74,0.15)]"
+                />
+
+                {search && (
+                  <button
+                    type="button"
+                    onClick={() => setSearch("")}
+                    aria-label="Clear search"
+                    className="absolute right-3 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-[#5B6472] transition-colors hover:bg-[#16294A]/5 hover:text-[#16294A]"
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
+
+              {search && (
+                <div className="mt-2 text-xs text-[#5B6472]">
+                  {filteredDrivers.length}{" "}
+                  {filteredDrivers.length === 1 ? "match" : "matches"} for “{search}”
+                </div>
+              )}
             </div>
           </div>
 
           {/* CONTENT */}
-          <div className="mt-5">
+          <div className="mt-6">
             {loading ? (
-              <div className="rounded-3xl border-2 border-black bg-white p-6 font-black text-black shadow-xl">
-                Loading drivers...
+              <div className="rounded-sm border border-[#16294A]/15 bg-white p-8 text-center text-sm font-medium text-[#5B6472]">
+                Loading drivers…
               </div>
             ) : filteredDrivers.length === 0 ? (
-              <div className="rounded-3xl border-2 border-black bg-white p-6 font-black text-black shadow-xl">
+              <div className="rounded-sm border border-[#16294A]/15 bg-white p-8 text-center text-sm font-medium text-[#5B6472]">
                 No approved drivers available
               </div>
             ) : (
@@ -162,87 +176,91 @@ export default function Drivers() {
                   {paginatedDrivers.map((driver) => (
                     <div
                       key={driver._id}
-                      className="rounded-3xl border-2 border-black bg-white p-5 shadow-xl transition-transform hover:-translate-y-1"
+                      className="rounded-sm border border-[#16294A]/15 bg-white p-5 transition-shadow hover:shadow-[0_6px_20px_-8px_rgba(22,41,74,0.25)]"
                     >
                       <div className="flex items-center justify-between gap-3">
                         <div className="min-w-0">
-                          <div className="text-lg font-black text-black truncate">
+                          <div className="truncate font-serif text-lg font-semibold text-[#16294A]">
                             {driver.name || "Driver"}
                           </div>
-                          <div className="mt-1 text-xs font-bold text-black">
-                            Vehicle:{" "}
-                            <span className="font-black">
+                          <div className="mt-1 text-xs text-[#5B6472]">
+                            Vehicle{" "}
+                            <span className="font-semibold text-[#243043]">
                               {driver.vehicleNumber || "-"}
                             </span>
                           </div>
-                          
-                          {/* ✅ CORRECTED VEHICLE CATEGORY BADGE DESIGN COLORS */}
-                          <div className="mt-1.5">
-                            <span className={`inline-block px-2 py-0.5 text-[10px] font-black rounded-md border-2 border-black shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] ${
-                              driver.vehicleCategory === "Goods Carrier" 
-                                ? "bg-yellow-300 text-black" 
-                                : "bg-blue-300 text-black"
-                            }`}>
-                              {driver.vehicleCategory === "Goods Carrier" ? "📦 Goods Carrier" : "🚕 Passenger"}
+
+                          <div className="mt-2">
+                            <span
+                              className={[
+                                "inline-block rounded-full px-2.5 py-1 text-[11px] font-semibold",
+                                driver.vehicleCategory === "Goods Carrier"
+                                  ? "bg-[#C7A24A]/15 text-[#8A6C21]"
+                                  : "bg-[#16294A]/10 text-[#16294A]",
+                              ].join(" ")}
+                            >
+                              {driver.vehicleCategory === "Goods Carrier"
+                                ? "Goods carrier"
+                                : "Passenger"}
                             </span>
                           </div>
                         </div>
 
                         {/* avatar */}
-                        <div className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl border-2 border-black bg-[#6ff2ee]">
+                        <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full border border-[#C7A24A]">
                           {driver.imageUrl ? (
                             <img
                               src={driver.imageUrl}
-                              alt="driver"
+                              alt={driver.name || "Driver"}
                               className="h-full w-full object-cover"
                               onError={(e) =>
                                 (e.currentTarget.style.display = "none")
                               }
                             />
                           ) : (
-                            <div className="flex h-full w-full items-center justify-center text-xl">
-                              👤
+                            <div className="flex h-full w-full items-center justify-center bg-[#16294A]/5 font-serif text-sm font-semibold text-[#16294A]">
+                              {(driver.name || "D").trim().charAt(0).toUpperCase()}
                             </div>
                           )}
                         </div>
                       </div>
 
                       {/* info rows */}
-                      <div className="mt-4 space-y-2">
-                        <div className="flex items-center justify-between gap-2 rounded-2xl border-2 border-black bg-white px-3 py-2">
-                          <span className="text-xs font-black text-black">
+                      <div className="mt-4 divide-y divide-[#16294A]/10 rounded-md border border-[#16294A]/10">
+                        <div className="flex items-center justify-between gap-2 px-3 py-2.5">
+                          <span className="text-xs font-semibold text-[#5B6472]">
                             Mobile
                           </span>
                           <a
                             href={`tel:${driver.mobile}`}
-                            className="text-xs font-black text-green-600"
+                            className="text-xs font-semibold text-[#2F7A53]"
                           >
                             {driver.mobile || "-"}
                           </a>
                         </div>
 
-                        <div className="flex items-center justify-between gap-2 rounded-2xl border-2 border-black bg-white px-3 py-2">
-                          <span className="text-xs font-black text-black">
+                        <div className="flex items-center justify-between gap-2 px-3 py-2.5">
+                          <span className="text-xs font-semibold text-[#5B6472]">
                             Email
                           </span>
-                          <span className="text-xs font-bold text-black break-all text-right">
+                          <span className="break-all text-right text-xs text-[#243043]">
                             {driver.email || "-"}
                           </span>
                         </div>
 
                         {/* UPI + Copy */}
-                        <div className="flex items-center justify-between gap-2 rounded-2xl border-2 border-black bg-white px-3 py-2">
-                          <span className="text-xs font-black text-black">UPI</span>
-
+                        <div className="flex items-center justify-between gap-2 px-3 py-2.5">
+                          <span className="text-xs font-semibold text-[#5B6472]">
+                            UPI
+                          </span>
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-black break-all text-right max-w-[160px]">
+                            <span className="max-w-[150px] break-all text-right text-xs text-[#243043]">
                               {driver.upiId || "-"}
                             </span>
-
                             <button
                               type="button"
                               onClick={() => copyUpi(driver.upiId)}
-                              className="shrink-0 rounded-lg border-2 border-black bg-[#6ff2ee] px-2 py-1 text-[11px] font-black text-[#3d340c] transition-transform hover:-translate-y-0.5"
+                              className="shrink-0 rounded border border-[#C7A24A] px-2 py-1 text-[11px] font-semibold text-[#8A6C21] transition-colors hover:bg-[#C7A24A]/10"
                               title="Copy UPI ID"
                             >
                               Copy
@@ -255,9 +273,9 @@ export default function Drivers() {
                       <div className="mt-4 flex justify-end">
                         <a
                           href={`tel:${driver.mobile}`}
-                          className="rounded-xl border-2 border-green-700 bg-green-500 px-4 py-2 text-sm font-black text-white transition-transform hover:-translate-y-0.5"
+                          className="rounded-md bg-[#16294A] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1F3A63]"
                         >
-                          Call Now
+                          Call now
                         </a>
                       </div>
                     </div>
@@ -265,34 +283,34 @@ export default function Drivers() {
                 </div>
 
                 {/* PAGINATION */}
-                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="text-sm font-black text-white">
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="text-sm text-[#5B6472]">
                     Showing{" "}
-                    <span className="text-[#6ff2ee]">
+                    <span className="font-semibold text-[#16294A]">
                       {paginatedDrivers.length}
                     </span>{" "}
                     of{" "}
-                    <span className="text-[#6ff2ee]">
+                    <span className="font-semibold text-[#16294A]">
                       {filteredDrivers.length}
                     </span>{" "}
                     drivers
                   </div>
 
-                  <div className="flex flex-col gap-2 sm:flex-row sm:gap-3">
+                  <div className="flex items-center gap-3">
                     <button
                       onClick={() => setPage((p) => Math.max(1, p - 1))}
                       disabled={page === 1}
                       className={[
-                        "rounded-2xl border-2 border-black bg-white px-4 py-3 text-sm font-black text-black shadow-md transition-transform",
+                        "rounded-md border border-[#16294A]/20 bg-white px-4 py-2.5 text-sm font-semibold text-[#16294A] transition-colors",
                         page === 1
-                          ? "opacity-60 cursor-not-allowed"
-                          : "hover:-translate-y-0.5",
+                          ? "cursor-not-allowed opacity-40"
+                          : "hover:bg-[#16294A]/5",
                       ].join(" ")}
                     >
-                      ⬅ Prev
+                      ← Prev
                     </button>
 
-                    <div className="rounded-2xl border-2 border-black bg-white px-4 py-3 text-sm font-black text-black shadow-md text-center">
+                    <div className="rounded-md border border-[#16294A]/20 bg-white px-4 py-2.5 text-sm font-medium text-[#5B6472]">
                       Page {page} / {totalPages}
                     </div>
 
@@ -300,13 +318,13 @@ export default function Drivers() {
                       onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                       disabled={page === totalPages}
                       className={[
-                        "rounded-2xl border-2 border-black bg-white px-4 py-3 text-sm font-black text-black shadow-md transition-transform",
+                        "rounded-md border border-[#16294A]/20 bg-white px-4 py-2.5 text-sm font-semibold text-[#16294A] transition-colors",
                         page === totalPages
-                          ? "opacity-60 cursor-not-allowed"
-                          : "hover:-translate-y-0.5",
+                          ? "cursor-not-allowed opacity-40"
+                          : "hover:bg-[#16294A]/5",
                       ].join(" ")}
                     >
-                      Next ➡
+                      Next →
                     </button>
                   </div>
                 </div>

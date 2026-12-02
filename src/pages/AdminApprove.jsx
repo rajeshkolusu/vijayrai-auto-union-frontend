@@ -96,7 +96,7 @@ export default function AdminApprove() {
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       );
-      toast.success("✅ Driver approved");
+      toast.success("Driver approved");
     });
   };
 
@@ -108,7 +108,7 @@ export default function AdminApprove() {
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       );
-      toast.info("❌ Driver rejected");
+      toast.info("Driver rejected");
     });
   };
 
@@ -122,67 +122,84 @@ export default function AdminApprove() {
         `/admin/drivers/${id}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
-      
+
       // Local filter update for snappy UX performance
       setApproved((prevApproved) => prevApproved.filter((d) => d._id !== id));
-      toast.success("🗑 Driver permanently deleted");
+      toast.success("Driver permanently deleted");
     });
   };
 
   const DriverCard = ({ d, showActions, showApprovedTime }) => (
     <div
       className={[
-        "rounded-3xl border-2 border-black bg-white p-5 shadow-xl transition-all duration-300",
-        "hover:-translate-y-1",
+        "rounded-sm border border-[#16294A]/15 bg-white p-5 transition-all duration-300",
+        "hover:shadow-[0_6px_20px_-8px_rgba(22,41,74,0.25)]",
         animatingId === d._id
           ? "scale-95 opacity-0 -translate-y-2"
           : "scale-100 opacity-100",
       ].join(" ")}
     >
-      <div className="flex gap-4 items-start">
+      <div className="flex items-start gap-4">
         <img
           src={d.imageUrl}
-          alt="driver"
-          className="h-20 w-20 rounded-2xl border-2 border-black object-cover"
+          alt={d.name || "Driver"}
+          className="h-20 w-20 rounded-full border border-[#C7A24A] object-cover"
         />
 
-        <div className="flex-1">
-          <div className="flex items-center gap-2">
-            <h3 className="text-lg font-black">{d.name}</h3>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="font-serif text-lg font-semibold text-[#16294A]">
+              {d.name}
+            </h3>
 
-            {showApprovedTime &&
-              isToday(d.approvedAt || d.updatedAt) && (
-                <span className="rounded-full bg-green-500 px-3 py-1 text-xs font-bold text-white">
-                  ✅ Approved Today
-                </span>
-              )}
+            {showApprovedTime && isToday(d.approvedAt || d.updatedAt) && (
+              <span className="rounded-full bg-[#2F7A53]/10 px-2.5 py-1 text-[11px] font-semibold text-[#2F7A53]">
+                Approved today
+              </span>
+            )}
           </div>
 
-          <p className="text-sm mt-1"><b>Mobile:</b> {d.mobile}</p>
-          <p className="text-sm"><b>Email:</b> {d.email || "—"}</p>
-          <p className="text-sm"><b>Vehicle:</b> {d.vehicleNumber}</p>
-          
-          {/* ✅ DYNAMIC VEHICLE CATEGORY INDICATOR FOR ADMIN OVERVIEW */}
-          <div className="mt-1">
-            <span className={`inline-block px-2 py-0.5 text-[10px] font-black rounded-md border-2 border-black shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] ${
-              d.vehicleCategory === "Goods Carrier" 
-                ? "bg-yellow-300 text-black" 
-                : "bg-blue-300 text-black"
-            }`}>
-              {d.vehicleCategory === "Goods Carrier" ? "📦 Goods Carrier" : "🚕 Passenger"}
+          <div className="mt-2 space-y-1 text-sm text-[#5B6472]">
+            <p>
+              <span className="font-semibold text-[#243043]">Mobile:</span>{" "}
+              {d.mobile}
+            </p>
+            <p>
+              <span className="font-semibold text-[#243043]">Email:</span>{" "}
+              {d.email || "—"}
+            </p>
+            <p>
+              <span className="font-semibold text-[#243043]">Vehicle:</span>{" "}
+              {d.vehicleNumber}
+            </p>
+            <p>
+              <span className="font-semibold text-[#243043]">UPI:</span>{" "}
+              {d.upiId || "—"}
+            </p>
+          </div>
+
+          <div className="mt-2">
+            <span
+              className={[
+                "inline-block rounded-full px-2.5 py-1 text-[11px] font-semibold",
+                d.vehicleCategory === "Goods Carrier"
+                  ? "bg-[#C7A24A]/15 text-[#8A6C21]"
+                  : "bg-[#16294A]/10 text-[#16294A]",
+              ].join(" ")}
+            >
+              {d.vehicleCategory === "Goods Carrier"
+                ? "Goods carrier"
+                : "Passenger"}
             </span>
           </div>
 
-          <p className="text-sm mt-1"><b>UPI:</b> {d.upiId || "—"}</p>
-
-          <p className="text-xs mt-2 opacity-70">
-            <b>Registered:</b> {formatDateTime(d.createdAt)}
+          <p className="mt-3 text-xs text-[#5B6472]">
+            Registered: {formatDateTime(d.createdAt)}
           </p>
 
           {showApprovedTime && (
-            <p className="text-xs opacity-80">
-              <b>Approved:</b>{" "}
-              {formatDateTime(d.approvedAt || d.updatedAt)}
+            <p className="text-xs text-[#5B6472]">
+              Approved: {formatDateTime(d.approvedAt || d.updatedAt)}
             </p>
           )}
         </div>
@@ -194,22 +211,22 @@ export default function AdminApprove() {
             disabled={actionLoadingId === d._id}
             onClick={() => approveDriver(d._id)}
             className={[
-              "rounded-xl bg-green-500 px-4 py-2 text-sm font-bold text-white hover:bg-green-600",
-              actionLoadingId === d._id ? "opacity-60 cursor-not-allowed" : "",
+              "rounded-md bg-[#2F7A53] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#276644]",
+              actionLoadingId === d._id ? "cursor-not-allowed opacity-60" : "",
             ].join(" ")}
           >
-            {actionLoadingId === d._id ? "Processing..." : "✅ Approve"}
+            {actionLoadingId === d._id ? "Processing…" : "Approve"}
           </button>
 
           <button
             disabled={actionLoadingId === d._id}
             onClick={() => rejectDriver(d._id)}
             className={[
-              "rounded-xl bg-yellow-500 px-4 py-2 text-sm font-bold text-white hover:bg-yellow-600",
-              actionLoadingId === d._id ? "opacity-60 cursor-not-allowed" : "",
+              "rounded-md border border-[#16294A]/20 bg-white px-4 py-2 text-sm font-semibold text-[#16294A] transition-colors hover:bg-[#16294A]/5",
+              actionLoadingId === d._id ? "cursor-not-allowed opacity-60" : "",
             ].join(" ")}
           >
-            {actionLoadingId === d._id ? "Processing..." : "❌ Reject"}
+            {actionLoadingId === d._id ? "Processing…" : "Reject"}
           </button>
         </div>
       )}
@@ -220,11 +237,11 @@ export default function AdminApprove() {
             disabled={actionLoadingId === d._id}
             onClick={() => deleteDriver(d._id)}
             className={[
-              "rounded-xl bg-black px-4 py-2 text-sm font-bold text-white hover:bg-red-600",
-              actionLoadingId === d._id ? "opacity-60 cursor-not-allowed" : "",
+              "rounded-md border border-[#8B3A3A]/40 px-4 py-2 text-sm font-semibold text-[#8B3A3A] transition-colors hover:bg-[#8B3A3A]/10",
+              actionLoadingId === d._id ? "cursor-not-allowed opacity-60" : "",
             ].join(" ")}
           >
-            {actionLoadingId === d._id ? "Deleting..." : "🗑 Delete"}
+            {actionLoadingId === d._id ? "Deleting…" : "Delete"}
           </button>
         </div>
       )}
@@ -232,62 +249,57 @@ export default function AdminApprove() {
   );
 
   return (
-    <div className="min-h-screen bg-blue-600 pt-20 px-4 pb-8">
+    <div className="min-h-screen bg-[#F3F4F7] px-3 pb-14 pt-8 sm:px-6">
       <div className="mx-auto max-w-5xl space-y-6">
+        {/* LETTERHEAD */}
+        <div className="rounded-sm border border-[#16294A]/15 bg-white px-6 py-8 sm:px-10 sm:py-10">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <div className="font-serif text-2xl font-semibold tracking-tight text-[#16294A] sm:text-3xl">
+                Admin — Driver Management
+              </div>
+              <p className="mt-1 text-sm text-[#5B6472]">
+                Review new registrations and manage the approved directory.
+              </p>
+            </div>
 
-        {/* HERO CARD */}
-        <div className="rounded-3xl border-2 border-black bg-white p-6 shadow-xl">
-          <div className="flex justify-between items-center">
-            <h2 className="text-lg font-black">
-              Admin – Driver Management
-            </h2>
-
-            <div className="flex gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={fetchAll}
-                className="rounded-xl bg-green-500 px-4 py-2 text-sm font-bold text-white hover:bg-green-600"
+                className="rounded-md border border-[#16294A]/20 bg-white px-4 py-2 text-sm font-semibold text-[#16294A] transition-colors hover:bg-[#16294A]/5"
               >
-                🔄 Refresh
+                Refresh
               </button>
 
               <button
                 onClick={logout}
-                className="rounded-xl bg-red-500 px-4 py-2 text-sm font-bold text-white hover:bg-red-600"
+                className="rounded-md border border-[#8B3A3A]/40 px-4 py-2 text-sm font-semibold text-[#8B3A3A] transition-colors hover:bg-[#8B3A3A]/10"
               >
                 Logout
               </button>
             </div>
           </div>
-
-          <div className="mt-4 overflow-hidden rounded-2xl border-2 border-[#6ff2ee] bg-[#6ff2ee] px-3 py-3">
-            <div className="flex min-w-max gap-24 whitespace-nowrap animate-marquee">
-              <span className="text-4xl font-black tracking-widest text-[#3d340c]">
-                VIJAYARAI AUTO UNION
-              </span>
-              <span className="text-4xl font-black tracking-widest text-[#3d340c]">
-                VIJAYARAI AUTO UNION
-              </span>
-              <span className="text-4xl font-black tracking-widest text-[#3d340c]">
-                VIJAYARAI AUTO UNION
-              </span>
-            </div>
-          </div>
         </div>
 
         {loading ? (
-          <div className="rounded-3xl bg-white p-6 text-center font-black shadow-xl">
-            Loading drivers...
+          <div className="rounded-sm border border-[#16294A]/15 bg-white p-8 text-center text-sm font-medium text-[#5B6472]">
+            Loading drivers…
           </div>
         ) : (
           <>
             {/* PENDING */}
             <div>
-              <h3 className="mb-3 text-lg font-black text-white">
-                ⏳ Pending Drivers
-              </h3>
+              <div className="mb-3 flex items-center gap-3">
+                <h3 className="font-serif text-lg font-semibold text-[#16294A]">
+                  Pending drivers
+                </h3>
+                <span className="rounded-full bg-[#C7A24A]/15 px-2.5 py-0.5 text-xs font-semibold text-[#8A6C21]">
+                  {pending.length}
+                </span>
+              </div>
 
               {pending.length === 0 ? (
-                <div className="rounded-3xl bg-white p-6 font-bold shadow-xl">
+                <div className="rounded-sm border border-[#16294A]/15 bg-white p-6 text-sm font-medium text-[#5B6472]">
                   No pending drivers
                 </div>
               ) : (
@@ -306,12 +318,17 @@ export default function AdminApprove() {
 
             {/* APPROVED */}
             <div>
-              <h3 className="mb-3 text-lg font-black text-white">
-                ✅ Approved Drivers
-              </h3>
+              <div className="mb-3 flex items-center gap-3">
+                <h3 className="font-serif text-lg font-semibold text-[#16294A]">
+                  Approved drivers
+                </h3>
+                <span className="rounded-full bg-[#2F7A53]/10 px-2.5 py-0.5 text-xs font-semibold text-[#2F7A53]">
+                  {approved.length}
+                </span>
+              </div>
 
               {approved.length === 0 ? (
-                <div className="rounded-3xl bg-white p-6 font-bold shadow-xl">
+                <div className="rounded-sm border border-[#16294A]/15 bg-white p-6 text-sm font-medium text-[#5B6472]">
                   No approved drivers
                 </div>
               ) : (

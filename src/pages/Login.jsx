@@ -33,13 +33,13 @@ const Login = () => {
       localStorage.setItem("adminToken", res.data.token);
       localStorage.setItem("role", "admin");
 
-      toast.success("✅ Admin login successful");
+      toast.success("Admin login successful");
 
       setTimeout(() => {
         navigate("/admin");
       }, 1500);
     } catch (err) {
-      toast.error("❌ Invalid admin credentials");
+      toast.error("Invalid admin credentials");
     }
   };
 
@@ -59,141 +59,63 @@ const Login = () => {
       localStorage.setItem("driverId", res.data.driverId);
       localStorage.setItem("role", "driver");
 
-      toast.success("🚗 Driver login successful");
+      toast.success("Driver login successful");
 
       setTimeout(() => {
         navigate("/driver/profile");
       }, 1500);
     } catch (err) {
-      toast.error("❌ Driver not found or not approved");
+      toast.error("Driver not found or not approved");
     }
   };
 
-  const buttonStyle = (bg) => ({
-    padding: "12px",
-    width: role === "" ? "100px" : "100%",
-    border: "none",
-    borderRadius: "6px",
-    backgroundColor: bg,
-    color: "#ffffff",
-    fontWeight: "bold",
-    cursor: "pointer",
-    transition: "all 0.3s",
-    transform: "scale(1)",
-    display: "inline-block",
-  });
-
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        width: "100vw",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        backgroundColor: "#5f03ff",
-        padding: "20px",
-        boxSizing: "border-box",
-      }}
-    >
+    <div className="flex min-h-screen w-full items-center justify-center bg-[#F3F4F7] p-5">
       <div
+        className="w-full max-w-[400px] rounded-sm border border-[#16294A]/15 bg-white px-7 py-10 transition-all duration-500"
         style={{
-          backgroundColor: "#ffffff",
-          padding: "40px 30px",
-          borderRadius: "12px",
-          boxShadow: "0 10px 25px rgba(0,0,0,0.1)",
-          width: "350px",
-          maxWidth: "100%",
-          textAlign: "center",
           opacity: fadeIn ? 1 : 0,
           transform: fadeIn ? "translateY(0)" : "translateY(20px)",
-          transition: "opacity 0.6s ease, transform 0.6s ease",
         }}
       >
-        {/* ✅ HERO SCROLL CARD (MATCHING YOUR CURRENT HERO COLORS) */}
-        <div
-          style={{
-            marginBottom: "18px",
-            overflow: "hidden",
-            borderRadius: "12px",
-            border: "2px solid #000",
-            backgroundColor: "#5f03ff",
-            padding: "10px 10px",
-          }}
-        >
-          <div
-            style={{
-              display: "inline-flex",
-              gap: "70px",
-              whiteSpace: "nowrap",
-              alignItems: "center",
-              animation: "marqueeMove 11s linear infinite",
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.animationPlayState = "paused")}
-            onMouseLeave={(e) => (e.currentTarget.style.animationPlayState = "running")}
-          >
-            <span
-              style={{
-                fontSize: "22px",
-                fontWeight: 900,
-                letterSpacing: "2px",
-                color: "#ffffff",
-                textTransform: "uppercase",
-              }}
-            >
-              VIJAYARAI AUTO UNION
-            </span>
-            <span
-              style={{
-                fontSize: "22px",
-                fontWeight: 900,
-                letterSpacing: "2px",
-                color: "#ffffff",
-                textTransform: "uppercase",
-              }}
-            >
-              VIJAYARAI AUTO UNION
-            </span>
-            <span
-              style={{
-                fontSize: "22px",
-                fontWeight: 900,
-                letterSpacing: "2px",
-                color: "#ffffff",
-                textTransform: "uppercase",
-              }}
-            >
-              VIJAYARAI AUTO UNION
-            </span>
+        {/* emblem */}
+        <div className="flex flex-col items-center text-center">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#C7A24A] font-serif text-base font-semibold text-[#16294A]">
+            VAU
           </div>
+          <div className="mt-4 font-serif text-xl font-semibold tracking-tight text-[#16294A]">
+            Vijayarai Auto Union
+          </div>
+          <div className="mx-auto mt-3 h-px w-12 bg-[#C7A24A]" />
+          <p className="mt-3 text-sm text-[#5B6472]">
+            Sign in to continue to the portal
+          </p>
         </div>
 
-        {/* ✅ KEYFRAMES FOR HERO MARQUEE */}
-        <style>{`
-          @keyframes marqueeMove {
-            0% { transform: translateX(0%); }
-            100% { transform: translateX(-55%); }
-          }
-        `}</style>
-
-        <h2 style={{ marginBottom: "20px", color: "#333" }}>Login</h2>
-
         {/* Role Selection */}
-        <div style={{ marginBottom: "20px" }}>
+        <div className="mt-7 grid grid-cols-2 gap-3">
           <button
+            type="button"
             onClick={() => setRole("admin")}
-            style={buttonStyle("#0e01fd")}
-            onMouseOver={(e) => (e.target.style.transform = "scale(1.1)")}
-            onMouseOut={(e) => (e.target.style.transform = "scale(1)")}
+            className={[
+              "rounded-md border py-3 text-sm font-semibold transition-colors",
+              role === "admin"
+                ? "border-[#16294A] bg-[#16294A] text-white"
+                : "border-[#16294A]/20 bg-white text-[#16294A] hover:bg-[#16294A]/5",
+            ].join(" ")}
           >
             Admin
           </button>
 
           <button
+            type="button"
             onClick={() => setRole("driver")}
-            style={{ ...buttonStyle("#15d40b"), marginLeft: "10px" }}
-            onMouseOver={(e) => (e.target.style.transform = "scale(1.1)")}
-            onMouseOut={(e) => (e.target.style.transform = "scale(1)")}
+            className={[
+              "rounded-md border py-3 text-sm font-semibold transition-colors",
+              role === "driver"
+                ? "border-[#16294A] bg-[#16294A] text-white"
+                : "border-[#16294A]/20 bg-white text-[#16294A] hover:bg-[#16294A]/5",
+            ].join(" ")}
           >
             Driver
           </button>
@@ -201,72 +123,71 @@ const Login = () => {
 
         {/* Admin Form */}
         {role === "admin" && (
-          <>
-            <input
-              type="email"
-              placeholder="Admin Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              style={{
-                width: "100%",
-                padding: "10px",
-                marginBottom: "15px",
-                borderRadius: "6px",
-                border: "1px solid #a9a3a3",
-              }}
-            />
+          <div className="mt-6 flex flex-col gap-3 text-left">
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-[#16294A]">
+                Admin email
+              </label>
+              <input
+                type="email"
+                placeholder="you@union.in"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full rounded-md border border-[#16294A]/20 bg-white px-4 py-3 text-sm text-[#243043] outline-none transition-colors focus:border-[#C7A24A] focus:shadow-[0_0_0_4px_rgba(199,162,74,0.15)]"
+              />
+            </div>
 
-            <input
-              type="password"
-              placeholder="Admin Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              style={{
-                width: "100%",
-                padding: "10px",
-                marginBottom: "20px",
-                borderRadius: "6px",
-                border: "1px solid #ccc",
-              }}
-            />
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-[#16294A]">
+                Password
+              </label>
+              <input
+                type="password"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full rounded-md border border-[#16294A]/20 bg-white px-4 py-3 text-sm text-[#243043] outline-none transition-colors focus:border-[#C7A24A] focus:shadow-[0_0_0_4px_rgba(199,162,74,0.15)]"
+              />
+            </div>
 
             <button
               onClick={adminLogin}
-              style={buttonStyle("#119b25")}
-              onMouseOver={(e) => (e.target.style.transform = "scale(1.05)")}
-              onMouseOut={(e) => (e.target.style.transform = "scale(1)")}
+              className="mt-2 rounded-md bg-[#16294A] py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1F3A63]"
             >
-              Login as Admin
+              Login as admin
             </button>
-          </>
+          </div>
         )}
 
         {/* Driver Form */}
         {role === "driver" && (
-          <>
-            <input
-              type="text"
-              placeholder="Mobile Number"
-              value={mobile}
-              onChange={(e) => setMobile(e.target.value)}
-              style={{
-                width: "100%",
-                padding: "10px",
-                marginBottom: "20px",
-                borderRadius: "6px",
-                border: "1px solid #ccc",
-              }}
-            />
+          <div className="mt-6 flex flex-col gap-3 text-left">
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-[#16294A]">
+                Mobile number
+              </label>
+              <input
+                type="text"
+                placeholder="10-digit mobile number"
+                value={mobile}
+                onChange={(e) => setMobile(e.target.value)}
+                className="w-full rounded-md border border-[#16294A]/20 bg-white px-4 py-3 text-sm text-[#243043] outline-none transition-colors focus:border-[#C7A24A] focus:shadow-[0_0_0_4px_rgba(199,162,74,0.15)]"
+              />
+            </div>
 
             <button
               onClick={driverLogin}
-              style={buttonStyle("#b94310")}
-              onMouseOver={(e) => (e.target.style.transform = "scale(1.05)")}
-              onMouseOut={(e) => (e.target.style.transform = "scale(1)")}
+              className="mt-2 rounded-md bg-[#16294A] py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1F3A63]"
             >
-              Login as Driver
+              Login as driver
             </button>
-          </>
+          </div>
+        )}
+
+        {!role && (
+          <p className="mt-6 text-center text-xs text-[#5B6472]">
+            Choose how you'd like to sign in above
+          </p>
         )}
       </div>
     </div>
