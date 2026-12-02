@@ -13,17 +13,19 @@ export default function DriverProfile() {
     vehicleNumber: "",
     imageUrl: "",
     upiId: "",
-    vehicleCategory: "Passenger", // ✅ Dynamic state value included
+    vehicleCategory: "Passenger",
   });
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-
-  // ✅ new image upload states
   const [imageFile, setImageFile] = useState(null);
   const [preview, setPreview] = useState("");
 
-  // 🔐 LOGOUT
+  const inputClass =
+    "mt-1.5 w-full rounded-md border border-[#16294A]/20 bg-white px-4 py-3 text-sm text-[#243043] outline-none transition-all placeholder:text-[#5B6472]/50 focus:border-[#C7A24A] focus:shadow-[0_0_0_4px_rgba(199,162,74,0.15)]";
+
+  const labelClass = "text-sm font-semibold text-[#16294A]";
+
   const handleLogout = () => {
     localStorage.removeItem("role");
     localStorage.removeItem("driverId");
@@ -32,7 +34,6 @@ export default function DriverProfile() {
     navigate("/");
   };
 
-  // ✅ fetch profile
   useEffect(() => {
     if (!driverId) {
       navigate("/login");
@@ -42,9 +43,12 @@ export default function DriverProfile() {
     const load = async () => {
       try {
         setLoading(true);
-        // 🔴 FIXED: Converted hardcoded localhost to relative api endpoint
         const res = await fetch(`/drivers/${driverId}`);
         const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data?.message || "Failed to load profile");
+        }
 
         setFormData({
           name: data.name || "",
@@ -53,11 +57,11 @@ export default function DriverProfile() {
           vehicleNumber: data.vehicleNumber || "",
           imageUrl: data.imageUrl || "",
           upiId: data.upiId || "",
-          vehicleCategory: data.vehicleCategory || "Passenger", // ✅ Fallback default matching
+          vehicleCategory: data.vehicleCategory || "Passenger",
         });
       } catch (err) {
         console.error(err);
-        toast.error("Failed to load profile");
+        toast.error(err.message || "Failed to load profile");
       } finally {
         setLoading(false);
       }
@@ -66,7 +70,6 @@ export default function DriverProfile() {
     load();
   }, [driverId, navigate]);
 
-  // cleanup preview
   useEffect(() => {
     return () => {
       if (preview) URL.revokeObjectURL(preview);
@@ -84,10 +87,13 @@ export default function DriverProfile() {
 
     if (!file.type.startsWith("image/")) {
       toast.error("Please select an image file");
+      e.target.value = "";
       return;
     }
+
     if (file.size > 2 * 1024 * 1024) {
       toast.error("Image must be under 2MB");
+      e.target.value = "";
       return;
     }
 
@@ -101,7 +107,6 @@ export default function DriverProfile() {
     const fd = new FormData();
     fd.append("image", imageFile);
 
-    // 🔴 FIXED: Converted hardcoded localhost to relative api endpoint
     const res = await fetch("/drivers/upload", {
       method: "POST",
       body: fd,
@@ -124,11 +129,8 @@ export default function DriverProfile() {
     setSaving(true);
 
     try {
-      // 1) upload new image if selected
       const imageUrl = await uploadImage();
 
-      // 2) update profile
-      // 🔴 FIXED: Converted hardcoded localhost to relative api endpoint
       const res = await fetch(`/drivers/${driverId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
@@ -141,12 +143,10 @@ export default function DriverProfile() {
         return;
       }
 
-      // ✅ update local state with new imageUrl
       setFormData((p) => ({ ...p, imageUrl }));
       setImageFile(null);
       setPreview("");
-
-      toast.success("✅ Profile updated successfully");
+      toast.success("Profile updated successfully");
     } catch (err) {
       console.error(err);
       toast.error(err?.message || "Server error");
@@ -157,8 +157,8 @@ export default function DriverProfile() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-blue-600 pt-20 px-4">
-        <div className="mx-auto w-full max-w-5xl rounded-3xl border-2 border-black bg-white p-6 font-black text-black shadow-xl">
+      <div className="min-h-screen bg-[#F3F4F7] px-3 pb-14 pt-8 sm:px-6">
+        <div className="mx-auto w-full max-w-3xl rounded-sm border border-[#16294A]/15 bg-white px-6 py-8 text-sm font-semibold text-[#16294A] shadow-sm sm:px-10">
           Loading profile...
         </div>
       </div>
@@ -166,172 +166,213 @@ export default function DriverProfile() {
   }
 
   return (
-    <div className="min-h-screen bg-blue-600 pt-20 px-4 pb-10">
-      <div className="mx-auto w-full max-w-5xl">
-        {/* HERO CARD */}
-        <div className="rounded-3xl border-2 border-black bg-white p-6 shadow-xl">
-          <div className="flex items-center justify-between gap-3">
-            <div className="text-sm font-black text-black">My Profile</div>
+    <div className="min-h-screen bg-[#F3F4F7] px-3 pb-14 pt-8 sm:px-6">
+      <div className="mx-auto w-full max-w-3xl">
+        {/* PAGE HEADER */}
+        <div className="rounded-sm border border-[#16294A]/15 bg-white px-6 py-8 sm:px-10 sm:py-10">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h1 className="font-serif text-2xl font-semibold tracking-tight text-[#16294A] sm:text-3xl">
+                My Profile
+              </h1>
+              <p className="mt-1 text-sm text-[#5B6472]">
+                View and update your driver and vehicle details.
+              </p>
+            </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Link
                 to="/"
-                className="rounded-2xl border-2 border-black bg-white px-4 py-2 text-sm font-black text-black shadow-md transition-transform hover:-translate-y-0.5"
+                className="rounded-md border border-[#16294A]/20 bg-white px-4 py-2 text-sm font-semibold text-[#16294A] transition-colors hover:bg-[#16294A]/5"
               >
-                ⬅ Home
+                Back to Home
               </Link>
 
               <button
+                type="button"
                 onClick={handleLogout}
-                className="rounded-2xl border-2 border-red-200 bg-red-500 px-4 py-2 text-sm font-black text-white shadow-md transition-transform hover:-translate-y-0.5 hover:brightness-105"
+                className="rounded-md border border-[#9B3D35]/20 bg-white px-4 py-2 text-sm font-semibold text-[#9B3D35] transition-colors hover:bg-[#9B3D35]/5"
               >
                 Logout
               </button>
             </div>
           </div>
-
-          {/* marquee */}
-          <div className="mt-4 overflow-hidden rounded-2xl border-2 border-[#6ff2ee] bg-[#6ff2ee] px-3 py-3">
-            <div className="flex min-w-max items-center gap-24 whitespace-nowrap animate-marquee">
-              <span className="text-4xl md:text-5xl font-black tracking-widest text-[#3d340c]">
-                VIJAYARAI AUTO UNION
-              </span>
-              <span className="text-4xl md:text-5xl font-black tracking-widest text-[#3d340c]">
-                VIJAYARAI AUTO UNION
-              </span>
-              <span className="text-4xl md:text-5xl font-black tracking-widest text-[#3d340c]">
-                VIJAYARAI AUTO UNION
-              </span>
-            </div>
-          </div>
-
-          <div className="mt-4 h-1 w-full rounded-full bg-black" />
         </div>
 
-        {/* FORM */}
-        <div className="mt-5 rounded-3xl border-2 border-black bg-white p-6 shadow-xl">
-          <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div className="md:col-span-2">
-              <label className="text-xs font-black text-black">Name</label>
-              <input
-                name="name"
-                value={formData.name}
-                disabled
-                className="mt-1 w-full rounded-2xl border-2 border-black bg-slate-100 px-4 py-3 font-bold text-black"
-              />
+        {/* PROFILE FORM */}
+        <div className="mt-5 overflow-hidden rounded-sm border border-[#16294A]/15 bg-white">
+          <form onSubmit={handleSubmit}>
+            {/* PERSONAL DETAILS */}
+            <div className="px-6 py-7 sm:px-10 sm:py-8">
+              <h2 className="font-serif text-base font-semibold text-[#16294A]">
+                Personal details
+              </h2>
+              <p className="mt-1 text-xs text-[#5B6472]">
+                Your name is managed by the union and cannot be changed here.
+              </p>
+
+              <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div className="sm:col-span-2">
+                  <label className={labelClass}>Full name</label>
+                  <input
+                    name="name"
+                    value={formData.name}
+                    disabled
+                    className={`${inputClass} cursor-not-allowed bg-[#F3F4F7]`}
+                  />
+                </div>
+
+                <div>
+                  <label className={labelClass}>Mobile number *</label>
+                  <input
+                    name="mobile"
+                    value={formData.mobile}
+                    onChange={handleChange}
+                    className={inputClass}
+                    placeholder="10-digit mobile number"
+                  />
+                </div>
+
+                <div>
+                  <label className={labelClass}>Email</label>
+                  <input
+                    name="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    className={inputClass}
+                    placeholder="you@example.com"
+                  />
+                </div>
+              </div>
             </div>
 
-            <div>
-              <label className="text-xs font-black text-black">Mobile *</label>
-              <input
-                name="mobile"
-                value={formData.mobile}
-                onChange={handleChange}
-                className="mt-1 w-full rounded-2xl border-2 border-black px-4 py-3 font-bold text-black outline-none focus:ring-2 focus:ring-green-500"
-              />
+            <div className="border-t border-[#16294A]/10" />
+
+            {/* VEHICLE DETAILS */}
+            <div className="px-6 py-7 sm:px-10 sm:py-8">
+              <h2 className="font-serif text-base font-semibold text-[#16294A]">
+                Vehicle details
+              </h2>
+              <p className="mt-1 text-xs text-[#5B6472]">
+                Keep your vehicle information up to date for passengers.
+              </p>
+
+              <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                  <label className={labelClass}>Vehicle number *</label>
+                  <input
+                    name="vehicleNumber"
+                    value={formData.vehicleNumber}
+                    onChange={handleChange}
+                    className={inputClass}
+                    placeholder="AP XX XXXX"
+                  />
+                </div>
+
+                <div>
+                  <label className={labelClass}>Vehicle category *</label>
+                  <select
+                    name="vehicleCategory"
+                    value={formData.vehicleCategory}
+                    onChange={handleChange}
+                    className={inputClass}
+                  >
+                    <option value="Passenger">Passenger service</option>
+                    <option value="Goods Carrier">Goods carrier</option>
+                  </select>
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className={labelClass}>UPI ID</label>
+                  <input
+                    name="upiId"
+                    value={formData.upiId}
+                    onChange={handleChange}
+                    className={inputClass}
+                    placeholder="yourname@upi"
+                  />
+                  <p className="mt-1.5 text-xs text-[#5B6472]">
+                    Optional. Passengers can use this ID to pay you directly.
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <div>
-              <label className="text-xs font-black text-black">Vehicle Number *</label>
-              <input
-                name="vehicleNumber"
-                value={formData.vehicleNumber}
-                onChange={handleChange}
-                className="mt-1 w-full rounded-2xl border-2 border-black px-4 py-3 font-bold text-black outline-none focus:ring-2 focus:ring-green-500"
-              />
-            </div>
+            <div className="border-t border-[#16294A]/10" />
 
-            {/* ✅ CONNECTED DRIVER DROPDOWN BOX INTERFACE LINK */}
-            <div>
-              <label className="text-xs font-black text-black">Vehicle Category *</label>
-              <select
-                name="vehicleCategory"
-                value={formData.vehicleCategory}
-                onChange={handleChange}
-                className="mt-1 w-full rounded-2xl border-2 border-black bg-white px-4 py-3 font-bold text-black outline-none focus:ring-2 focus:ring-green-500"
-              >
-                <option value="Passenger">Passenger Service (🚕)</option>
-                <option value="Goods Carrier">Goods Carrier (📦)</option>
-              </select>
-            </div>
+            {/* PROFILE PHOTO */}
+            <div className="px-6 py-7 sm:px-10 sm:py-8">
+              <h2 className="font-serif text-base font-semibold text-[#16294A]">
+                Profile photo
+              </h2>
+              <p className="mt-1 text-xs text-[#5B6472]">
+                Choose a new photo if you want to update your current one. Maximum size: 2MB.
+              </p>
 
-            <div>
-              <label className="text-xs font-black text-black">Email</label>
-              <input
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                className="mt-1 w-full rounded-2xl border-2 border-black px-4 py-3 font-bold text-black outline-none focus:ring-2 focus:ring-green-500"
-              />
-            </div>
+              <div className="mt-5">
+                <label className={labelClass}>Upload new photo</label>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleFileChange}
+                  className="mt-1.5 block w-full rounded-md border border-[#16294A]/20 bg-white px-4 py-3 text-sm text-[#243043] file:mr-4 file:rounded-md file:border-0 file:bg-[#16294A] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-[#1F3A63]"
+                />
+              </div>
 
-            <div className="md:col-span-2">
-              <label className="text-xs font-black text-black">UPI ID</label>
-              <input
-                name="upiId"
-                value={formData.upiId}
-                onChange={handleChange}
-                className="mt-1 w-full rounded-2xl border-2 border-black px-4 py-3 font-bold text-black outline-none focus:ring-2 focus:ring-green-500"
-              />
-            </div>
-
-            {/* ✅ Image upload */}
-            <div className="md:col-span-2">
-              <label className="text-xs font-black text-black">
-                Update Profile Image (optional, max 2MB)
-              </label>
-
-              <input
-                type="file"
-                accept="image/*"
-                onChange={handleFileChange}
-                className="mt-2 block w-full rounded-2xl border-2 border-black bg-white px-4 py-3 font-bold text-black"
-              />
-
-              <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
-                <div className="rounded-2xl border-2 border-black p-3">
-                  <div className="text-xs font-black text-black">Current Image</div>
-                  <div className="mt-2">
+              <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                  <p className={labelClass}>Current photo</p>
+                  <div className="mt-2 flex h-44 items-center justify-center overflow-hidden rounded-md border border-[#16294A]/15 bg-[#F3F4F7]">
                     {formData.imageUrl ? (
                       <img
                         src={formData.imageUrl}
-                        alt="current"
-                        className="h-40 w-full rounded-2xl border-2 border-black object-cover"
+                        alt="Current driver profile"
+                        className="h-full w-full object-cover"
                       />
                     ) : (
-                      <div className="flex h-40 items-center justify-center rounded-2xl border-2 border-black bg-[#6ff2ee] text-3xl">
-                        👤
-                      </div>
+                      <span className="text-sm text-[#5B6472]">
+                        No profile photo uploaded
+                      </span>
                     )}
                   </div>
                 </div>
 
-                <div className="rounded-2xl border-2 border-black p-3">
-                  <div className="text-xs font-black text-black">New Preview</div>
-                  <div className="mt-2">
+                <div>
+                  <p className={labelClass}>New photo preview</p>
+                  <div className="mt-2 flex h-44 items-center justify-center overflow-hidden rounded-md border border-[#16294A]/15 bg-[#F3F4F7]">
                     {preview ? (
                       <img
                         src={preview}
-                        alt="preview"
-                        className="h-40 w-full rounded-2xl border-2 border-black object-cover"
+                        alt="New profile photo preview"
+                        className="h-full w-full object-cover"
                       />
                     ) : (
-                      <div className="flex h-40 items-center justify-center rounded-2xl border-2 border-black bg-white text-xs font-bold text-black">
-                        Select a file to preview ✅
-                      </div>
+                      <span className="text-sm text-[#5B6472]">
+                        Select a photo to preview
+                      </span>
                     )}
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="md:col-span-2 flex justify-end">
+            <div className="border-t border-[#16294A]/10" />
+
+            {/* SAVE BUTTON */}
+            <div className="flex flex-col gap-3 px-6 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:py-8">
+              <p className="text-xs text-[#5B6472]">
+                Your updated details will be saved to your driver profile.
+              </p>
+
               <button
                 type="submit"
                 disabled={saving}
                 className={[
-                  "rounded-2xl border-2 border-green-700 bg-green-500 px-6 py-3 text-sm font-black text-white shadow-md tra nsition-transform",
-                  saving ? "opacity-60 cursor-not-allowed" : "hover:-translate-y-0.5",
+                  "flex items-center justify-center rounded-md bg-[#16294A] px-7 py-3 text-sm font-semibold text-white transition-colors sm:shrink-0",
+                  saving
+                    ? "cursor-not-allowed opacity-70"
+                    : "hover:bg-[#1F3A63]",
                 ].join(" ")}
               >
                 {saving ? "Saving..." : "Save Changes"}
@@ -340,15 +381,14 @@ export default function DriverProfile() {
           </form>
         </div>
 
-        {/* NOTE */}
-        <div className="mt-4 rounded-3xl border-2 border-black bg-white p-5 shadow-xl">
-          <p className="text-xs font-bold text-black">
-            Tip: If you select a new image, it will be uploaded first and then your profile will be updated.
+        {/* INFORMATION NOTE */}
+        <div className="mt-4 rounded-sm border border-[#16294A]/15 bg-white px-5 py-4">
+          <p className="text-xs text-[#5B6472]">
+            Tip: When you select a new photo, it will be uploaded first. Your
+            profile will then be updated with the new photo.
           </p>
         </div>
       </div>
     </div>
   );
 }
-
-   
